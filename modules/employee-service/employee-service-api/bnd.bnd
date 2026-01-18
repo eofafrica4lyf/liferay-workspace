@@ -1,0 +1,10 @@
+Bundle-Name: employee-service-api
+Bundle-SymbolicName: com.emmanuel.employee.service.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.emmanuel.employee.service.exception,\
+	com.emmanuel.employee.service.model,\
+	com.emmanuel.employee.service.service,\
+	com.emmanuel.employee.service.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../employee-service-service/service.xml
