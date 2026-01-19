@@ -9,4 +9,4 @@ buildService {
 	testDir = "../object-crud-test/src/testIntegration/java"
 }
 
-group = "com.emmanuel.object_crud"
+group = "com.emmanuel.object.crud"

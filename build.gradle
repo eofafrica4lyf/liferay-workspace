@@ -1,1 +1,86 @@
 // Check GETTING_STARTED.md for information regarding usage.
+
+// Custom task to copy deployed OSGi modules to deploy folder as well
+subprojects {
+	afterEvaluate { project ->
+		// Check if this is an OSGi module (has jar task and deploy task)
+		if (project.tasks.findByName('deploy') && project.tasks.findByName('jar')) {
+			task copyToDeployFolder {
+				dependsOn 'deploy'
+				doLast {
+					def osgiModulesDir = file("${rootProject.projectDir}/bundles/osgi/modules")
+					def deployDir = file("${rootProject.projectDir}/bundles/deploy")
+					
+					// Ensure deploy directory exists
+					deployDir.mkdirs()
+					
+					// Get the JAR file - try multiple naming patterns
+					def jarTask = project.tasks.findByName('jar')
+					if (jarTask) {
+						def archiveBaseName = jarTask.archiveBaseName.get()
+						def archiveVersion = jarTask.archiveVersion.get()
+						
+						// Try different file name patterns
+						def possibleNames = [
+							"${archiveBaseName}-${archiveVersion}.jar",
+							"${archiveBaseName}.jar"
+						]
+						
+						// Also check bnd.bnd for Bundle-SymbolicName
+						def bndFile = project.file('bnd.bnd')
+						if (bndFile.exists()) {
+							def bndContent = bndFile.text
+							def symbolicNameMatch = bndContent =~ /Bundle-SymbolicName:\s*([^\s]+)/
+							if (symbolicNameMatch) {
+								def symbolicName = symbolicNameMatch[0][1]
+								def versionMatch = bndContent =~ /Bundle-Version:\s*([^\s]+)/
+								def bundleVersion = versionMatch ? versionMatch[0][1] : archiveVersion
+								possibleNames.add(0, "${symbolicName}-${bundleVersion}.jar")
+								possibleNames.add(1, "${symbolicName}.jar")
+							}
+						}
+						
+						// Find and copy the file
+						def copied = false
+						for (fileName in possibleNames) {
+							def sourceFile = new File(osgiModulesDir, fileName)
+							if (sourceFile.exists()) {
+								copy {
+									from sourceFile
+									into deployDir
+								}
+								println "✓ Copied ${fileName} to bundles/deploy/"
+								copied = true
+								break
+							}
+						}
+						
+						if (!copied) {
+							// Try to find any JAR file that matches the project
+							def matchingFiles = fileTree(osgiModulesDir).include("**/*.jar").files
+							matchingFiles.each { file ->
+								if (file.name.contains(archiveBaseName) || file.name.contains(project.name)) {
+									copy {
+										from file
+										into deployDir
+									}
+									println "✓ Copied ${file.name} to bundles/deploy/"
+									copied = true
+								}
+							}
+						}
+						
+						if (!copied) {
+							println "⚠ Could not find deployed JAR for ${project.name} in bundles/osgi/modules/"
+						}
+					}
+				}
+			}
+			
+			// Make deploy task also run copyToDeployFolder
+			tasks.named('deploy').configure {
+				finalizedBy 'copyToDeployFolder'
+			}
+		}
+	}
+}

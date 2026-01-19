@@ -1,10 +1,16 @@
 Bundle-Name: object-crud-api
-Bundle-SymbolicName: com.emmanuel.object_crud.api
+Bundle-SymbolicName: com.emmanuel.object.crud.api
 Bundle-Version: 1.0.0
 Export-Package:\
-	com.emmanuel.object_crud.exception,\
-	com.emmanuel.object_crud.model,\
-	com.emmanuel.object_crud.service,\
-	com.emmanuel.object_crud.service.persistence
+	com.emmanuel.object.crud.service.exception,\
+	com.emmanuel.object.crud.service.model,\
+	com.emmanuel.object.crud.service.service,\
+	com.emmanuel.object.crud.service.service.persistence
+Import-Package: \
+	!com.emmanuel.object.crud.service.exception,\
+	!com.emmanuel.object.crud.service.model,\
+	!com.emmanuel.object.crud.service.service,\
+	!com.emmanuel.object.crud.service.service.persistence,\
+	*
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../object-crud-service/service.xml

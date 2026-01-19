@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
 <!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
 
-<service-builder dependency-injector="ds" package-path="com.emmanuel.employee.service">
+<service-builder dependency-injector="ds" package-path="com.emmanuel.object.crud.service">
 	<namespace>EMPLOYEE</namespace>
 	<!--<entity data-source="sampleDataSource" local-service="true" name="Foo" remote-service="false" session-factory="sampleSessionFactory" table="foo" tx-manager="sampleTransactionManager uuid="true"">-->
-	<entity local-service="true" name="Employee" remote-service="true" uuid="true">
+	<entity local-service="true" name="Employee" remote-service="true" table="EMPLOYEE_Employee" uuid="true">
 
 		<!-- PK fields -->
 
