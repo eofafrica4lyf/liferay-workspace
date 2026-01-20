@@ -3,7 +3,7 @@
 
 <hibernate-mapping auto-import="false" default-lazy="false">
 	<import class="com.emmanuel.book.service.model.Book" />
-	<class name="com.emmanuel.book.service.model.impl.BookImpl" table="comemmanuelbookservice_Book">
+	<class name="com.emmanuel.book.service.model.impl.BookImpl" table="BOOK_Book">
 		<id access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="bookId" type="long">
 			<generator class="assigned" />
 		</id>

@@ -12,7 +12,7 @@ import com.emmanuel.book.service.model.impl.BookImpl;
 import com.emmanuel.book.service.model.impl.BookModelImpl;
 import com.emmanuel.book.service.service.persistence.BookPersistence;
 import com.emmanuel.book.service.service.persistence.BookUtil;
-import com.emmanuel.book.service.service.persistence.impl.constants.comemmanuelbookservicePersistenceConstants;
+import com.emmanuel.book.service.service.persistence.impl.constants.BOOKPersistenceConstants;
 
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
@@ -1161,7 +1161,7 @@ public class BookPersistenceImpl
 
 	@Override
 	@Reference(
-		target = comemmanuelbookservicePersistenceConstants.SERVICE_CONFIGURATION_FILTER,
+		target = BOOKPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
 		unbind = "-"
 	)
 	public void setConfiguration(Configuration configuration) {
@@ -1169,7 +1169,7 @@ public class BookPersistenceImpl
 
 	@Override
 	@Reference(
-		target = comemmanuelbookservicePersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
+		target = BOOKPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
 		unbind = "-"
 	)
 	public void setDataSource(DataSource dataSource) {
@@ -1178,7 +1178,7 @@ public class BookPersistenceImpl
 
 	@Override
 	@Reference(
-		target = comemmanuelbookservicePersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
+		target = BOOKPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
 		unbind = "-"
 	)
 	public void setSessionFactory(SessionFactory sessionFactory) {

@@ -9,7 +9,7 @@ package com.emmanuel.book.service.service.persistence.impl.constants;
  * @author Brian Wing Shun Chan
  * @generated
  */
-public class comemmanuelbookservicePersistenceConstants {
+public class BOOKPersistenceConstants {
 
 	public static final String BUNDLE_SYMBOLIC_NAME =
 		"com.emmanuel.book.service";

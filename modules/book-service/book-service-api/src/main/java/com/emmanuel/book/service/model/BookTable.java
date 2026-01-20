@@ -11,7 +11,7 @@ import com.liferay.petra.sql.dsl.base.BaseTable;
 import java.sql.Types;
 
 /**
- * The table class for the &quot;comemmanuelbookservice_Book&quot; database table.
+ * The table class for the &quot;BOOK_Book&quot; database table.
  *
  * @author Brian Wing Shun Chan
  * @see Book
@@ -35,7 +35,7 @@ public class BookTable extends BaseTable<BookTable> {
 		"price", Double.class, Types.DOUBLE, Column.FLAG_DEFAULT);
 
 	private BookTable() {
-		super("comemmanuelbookservice_Book", BookTable::new);
+		super("BOOK_Book", BookTable::new);
 	}
 
 }

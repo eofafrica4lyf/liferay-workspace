@@ -27,7 +27,7 @@ import org.osgi.service.component.annotations.Component;
 @Component(
 	property = {
 		"class.name=com.emmanuel.book.service.model.impl.BookImpl",
-		"table.name=comemmanuelbookservice_Book"
+		"table.name=BOOK_Book"
 	},
 	service = ArgumentsResolver.class
 )
