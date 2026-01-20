@@ -25,44 +25,51 @@ if (bookId > 0) {
 
 <portlet:actionURL name="updateBook" var="updateBookURL" />
 
-<liferay-ui:header
-	backURL="<%= viewURL %>"
-	title='<%= (book != null) ? "Edit Book" : "Add Book" %>'
-/>
+<div class="book-management-portlet">
+	<div class="container-fluid-1280">
+		<liferay-ui:header
+			backURL="<%= viewURL %>"
+			title='<%= (book != null) ? "Edit Book" : "Add Book" %>'
+		/>
 
-<aui:form action="<%= updateBookURL %>" method="post" name="fm">
-	<aui:input name="bookId" type="hidden" value="<%= (book != null) ? book.getBookId() : 0 %>" />
-	
-	<aui:fieldset label="Book Information">
-		<aui:input 
-			name="title" 
-			label="Title" 
-			value="<%= (book != null) ? book.getTitle() : \"\" %>"
-			required="true" 
-		/>
-		<aui:input 
-			name="author" 
-			label="Author" 
-			value="<%= (book != null) ? book.getAuthor() : \"\" %>"
-			required="true" 
-		/>
-		<aui:input 
-			name="isbn" 
-			label="ISBN" 
-			value="<%= (book != null) ? book.getIsbn() : \"\" %>"
-		/>
-		<aui:input 
-			name="price" 
-			label="Price" 
-			type="number"
-			step="0.01"
-			value="<%= (book != null) ? book.getPrice() : 0.0 %>"
-			required="true" 
-		/>
-	</aui:fieldset>
-	
-	<aui:button-row>
-		<aui:button type="submit" value="Save" />
-		<aui:button type="cancel" value="Cancel" onClick="<%= viewURL %>" />
-	</aui:button-row>
-</aui:form>
+		<liferay-ui:success key="book-updated-successfully" message="book-updated-successfully" />
+		<liferay-ui:error key="error-updating-book" message="error-updating-book" />
+
+		<aui:form action="<%= updateBookURL %>" method="post" name="fm">
+			<aui:input name="bookId" type="hidden" value="<%= (book != null) ? book.getBookId() : 0 %>" />
+			
+			<aui:fieldset label="Book Information">
+				<aui:input 
+					name="title" 
+					label="Title" 
+					value="<%= (book != null) ? book.getTitle() : \"\" %>"
+					required="true" 
+				/>
+				<aui:input 
+					name="author" 
+					label="Author" 
+					value="<%= (book != null) ? book.getAuthor() : \"\" %>"
+					required="true" 
+				/>
+				<aui:input 
+					name="isbn" 
+					label="ISBN" 
+					value="<%= (book != null) ? book.getIsbn() : \"\" %>"
+				/>
+				<aui:input 
+					name="price" 
+					label="Price" 
+					type="number"
+					step="0.01"
+					value="<%= (book != null) ? book.getPrice() : 0.0 %>"
+					required="true" 
+				/>
+			</aui:fieldset>
+			
+			<aui:button-row>
+				<aui:button type="submit" value="Save" />
+				<aui:button type="cancel" value="Cancel" onClick="<%= viewURL %>" />
+			</aui:button-row>
+		</aui:form>
+	</div>
+</div>

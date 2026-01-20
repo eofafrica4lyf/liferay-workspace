@@ -83,6 +83,24 @@
 		background-color: #0053f0;
 	}
 
+	.aui button[type="cancel"],
+	.aui button[type="button"] {
+		background-color: #6b6c7e;
+		color: white;
+		padding: 10px 24px;
+		border: none;
+		border-radius: 4px;
+		font-weight: 600;
+		cursor: pointer;
+		transition: background-color 0.2s;
+		margin-left: 10px;
+	}
+
+	.aui button[type="cancel"]:hover,
+	.aui button[type="button"]:hover {
+		background-color: #5a5b6a;
+	}
+
 	/* Search Container / Table Styling */
 	.taglib-search-iterator {
 		margin-top: 20px;
