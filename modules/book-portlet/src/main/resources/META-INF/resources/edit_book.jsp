@@ -9,10 +9,12 @@
 <%
 long bookId = ParamUtil.getLong(renderRequest, "bookId");
 Book book = null;
+boolean isEditMode = false;
 
 if (bookId > 0) {
 	try {
 		book = BookLocalServiceUtil.getBook(bookId);
+		isEditMode = true;
 	} catch (Exception e) {
 		// Book not found
 	}
@@ -23,20 +25,24 @@ if (bookId > 0) {
 	<portlet:param name="mvcPath" value="/view.jsp" />
 </portlet:renderURL>
 
-<portlet:actionURL name="updateBook" var="updateBookURL" />
+<portlet:actionURL name="<%= isEditMode ? \"updateBook\" : \"addBook\" %>" var="formActionURL" />
 
 <div class="book-management-portlet">
 	<div class="container-fluid-1280">
 		<liferay-ui:header
 			backURL="<%= viewURL %>"
-			title='<%= (book != null) ? "Edit Book" : "Add Book" %>'
+			title='<%= isEditMode ? "Edit Book" : "Add Book" %>'
 		/>
 
+		<liferay-ui:success key="book-added-successfully" message="book-added-successfully" />
 		<liferay-ui:success key="book-updated-successfully" message="book-updated-successfully" />
+		<liferay-ui:error key="error-adding-book" message="error-adding-book" />
 		<liferay-ui:error key="error-updating-book" message="error-updating-book" />
 
-		<aui:form action="<%= updateBookURL %>" method="post" name="fm">
-			<aui:input name="bookId" type="hidden" value="<%= (book != null) ? book.getBookId() : 0 %>" />
+		<aui:form action="<%= formActionURL %>" method="post" name="fm">
+			<% if (isEditMode) { %>
+				<aui:input name="bookId" type="hidden" value="<%= book.getBookId() %>" />
+			<% } %>
 			
 			<aui:fieldset label="Book Information">
 				<aui:input 
@@ -67,8 +73,10 @@ if (bookId > 0) {
 			</aui:fieldset>
 			
 			<aui:button-row>
-				<aui:button type="submit" value="Save" />
-				<aui:button type="cancel" value="Cancel" onClick="<%= viewURL %>" />
+				<aui:button type="submit" value="<%= isEditMode ? \"Save\" : \"Add Book\" %>" />
+				<a href="<%= viewURL %>" class="btn btn-secondary" style="padding: 10px 24px; background-color: #6b6c7e; color: white; text-decoration: none; border-radius: 4px; display: inline-block; font-weight: 600; margin-left: 10px; border: none; cursor: pointer;">
+					Cancel
+				</a>
 			</aui:button-row>
 		</aui:form>
 	</div>

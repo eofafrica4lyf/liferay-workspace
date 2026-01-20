@@ -5,8 +5,6 @@
 
 			<portlet:defineObjects />
 
-			<portlet:actionURL name="addBook" var="addBookURL" />
-			<portlet:actionURL name="updateBook" var="updateBookURL" />
 			<portlet:actionURL name="deleteBook" var="deleteBookURL" />
 
 			<% List<Book> books = (List<Book>) renderRequest.getAttribute("books");
@@ -40,18 +38,17 @@
 										</div>
 									</c:if>
 
-									<!-- Add Book Form -->
-									<aui:form action="<%= addBookURL %>" method="post" name="fm">
-										<aui:fieldset label="Add New Book">
-											<aui:input name="title" label="Title" required="true" />
-											<aui:input name="author" label="Author" required="true" />
-											<aui:input name="isbn" label="ISBN" />
-											<aui:input name="price" label="Price" type="number" step="0.01" required="true" />
-											<aui:button-row>
-												<aui:button type="submit" value="Add Book" />
-											</aui:button-row>
-										</aui:fieldset>
-									</aui:form>
+									<!-- Add Book Button -->
+									<portlet:renderURL var="addBookURL">
+										<portlet:param name="mvcPath" value="/edit_book.jsp" />
+									</portlet:renderURL>
+
+									<div style="margin-bottom: 20px;">
+										<a href="<%= addBookURL %>" class="btn btn-primary"
+											style="padding: 10px 24px; background-color: #0b5fff; color: white; text-decoration: none; border-radius: 4px; display: inline-block; font-weight: 600;">
+											Add Book
+										</a>
+									</div>
 
 									<!-- Books List -->
 									<liferay-ui:search-container emptyResultsMessage="No books found."
