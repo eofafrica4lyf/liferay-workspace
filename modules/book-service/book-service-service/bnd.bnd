@@ -1,0 +1,7 @@
+Bundle-Name: book-service-service
+Bundle-SymbolicName: com.emmanuel.book.service
+Bundle-Version: 1.0.0
+-ee: JavaSE-17
+Liferay-Require-SchemaVersion: 1.0.0
+Liferay-Service: true
+-dsannotations-options: inherit

@@ -1,0 +1,17 @@
+Bundle-Name: book-service-api
+Bundle-SymbolicName: com.emmanuel.book.service.api
+Bundle-Version: 1.0.0
+-ee: JavaSE-17
+Export-Package:\
+	com.emmanuel.book.service.exception,\
+	com.emmanuel.book.service.model,\
+	com.emmanuel.book.service.service,\
+	com.emmanuel.book.service.service.persistence
+Import-Package: \
+	!com.emmanuel.book.service.exception,\
+	!com.emmanuel.book.service.model,\
+	!com.emmanuel.book.service.service,\
+	!com.emmanuel.book.service.service.persistence,\
+	*
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../book-service-service/service.xml

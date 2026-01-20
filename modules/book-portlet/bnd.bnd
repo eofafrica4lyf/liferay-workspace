@@ -1,0 +1,15 @@
+Bundle-Name: book-portlet
+Bundle-SymbolicName: com.emmanuel.book.portlet
+Bundle-Version: 1.0.0
+-ee: JavaSE-17
+Export-Package: com.emmanuel.book.portlet.constants
+Require-Bundle: com.emmanuel.book.service.api;bundle-version="[1.0.0,2.0.0)"
+Import-Package: \
+	!com.emmanuel.book.service.exception,\
+	!com.emmanuel.book.service.model,\
+	!com.emmanuel.book.service.service,\
+	!com.emmanuel.book.service.service.persistence,\
+	*
+Provide-Capability:\
+	liferay.language.resources;\
+		resource.bundle.base.name="content.Language"

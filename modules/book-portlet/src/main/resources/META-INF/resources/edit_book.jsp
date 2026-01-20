@@ -1,0 +1,68 @@
+<%@ include file="/init.jsp" %>
+
+<%@ page import="com.emmanuel.book.service.model.Book" %>
+<%@ page import="com.emmanuel.book.service.service.BookLocalServiceUtil" %>
+<%@ page import="com.liferay.portal.kernel.util.ParamUtil" %>
+
+<portlet:defineObjects />
+
+<%
+long bookId = ParamUtil.getLong(renderRequest, "bookId");
+Book book = null;
+
+if (bookId > 0) {
+	try {
+		book = BookLocalServiceUtil.getBook(bookId);
+	} catch (Exception e) {
+		// Book not found
+	}
+}
+%>
+
+<portlet:renderURL var="viewURL">
+	<portlet:param name="mvcPath" value="/view.jsp" />
+</portlet:renderURL>
+
+<portlet:actionURL name="updateBook" var="updateBookURL" />
+
+<liferay-ui:header
+	backURL="<%= viewURL %>"
+	title='<%= (book != null) ? "Edit Book" : "Add Book" %>'
+/>
+
+<aui:form action="<%= updateBookURL %>" method="post" name="fm">
+	<aui:input name="bookId" type="hidden" value="<%= (book != null) ? book.getBookId() : 0 %>" />
+	
+	<aui:fieldset label="Book Information">
+		<aui:input 
+			name="title" 
+			label="Title" 
+			value="<%= (book != null) ? book.getTitle() : \"\" %>"
+			required="true" 
+		/>
+		<aui:input 
+			name="author" 
+			label="Author" 
+			value="<%= (book != null) ? book.getAuthor() : \"\" %>"
+			required="true" 
+		/>
+		<aui:input 
+			name="isbn" 
+			label="ISBN" 
+			value="<%= (book != null) ? book.getIsbn() : \"\" %>"
+		/>
+		<aui:input 
+			name="price" 
+			label="Price" 
+			type="number"
+			step="0.01"
+			value="<%= (book != null) ? book.getPrice() : 0.0 %>"
+			required="true" 
+		/>
+	</aui:fieldset>
+	
+	<aui:button-row>
+		<aui:button type="submit" value="Save" />
+		<aui:button type="cancel" value="Cancel" onClick="<%= viewURL %>" />
+	</aui:button-row>
+</aui:form>

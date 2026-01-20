@@ -1,0 +1,17 @@
+dependencies {
+	api project(":modules:book-service:book-service-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+// Ensure Java 17 compatibility
+java {
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
+}
+
+buildService {
+	apiDir = "../book-service-api/src/main/java"
+}
+
+group = "com.emmanuel.book.service"

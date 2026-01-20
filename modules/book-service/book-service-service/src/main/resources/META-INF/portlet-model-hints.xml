@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.emmanuel.book.service.model.Book">
+		<field name="uuid" type="String" />
+		<field name="bookId" type="long" />
+		<field name="title" type="String" />
+		<field name="author" type="String" />
+		<field name="isbn" type="String" />
+		<field name="price" type="double" />
+	</model>
+</model-hints>

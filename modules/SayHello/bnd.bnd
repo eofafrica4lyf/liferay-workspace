@@ -1,7 +1,0 @@
-Bundle-Name: SayHello
-Bundle-SymbolicName: com.sayhello
-Bundle-Version: 1.0.0
-Export-Package: com.sayhello.constants
-Provide-Capability:\
-	liferay.language.resources;\
-		resource.bundle.base.name="content.Language"

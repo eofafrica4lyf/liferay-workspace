@@ -1,8 +1,0 @@
-dependencies {
-	compileOnly group: "com.liferay.portal", name: "release.portal.api"
-	
-	// Add dependency on object-crud-api to use Employee service
-	compileOnly project(":modules:object-crud:object-crud-api")
-
-	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.1.4"
-}
